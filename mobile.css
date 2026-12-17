@@ -1,0 +1,99 @@
+/* Phone layout corrections.
+   premium.css sets its own rules at max-width 1180px, which override the phone
+   rules styles.css writes at max-width 700px (it loads later, so it wins on
+   order). This file is loaded last and puts the phone layout back: one column
+   for practice, and the sidebar as a top bar. */
+
+@media (max-width: 700px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 58px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 17px;
+    border-right: 0;
+    border-bottom: 1px solid #294436;
+  }
+
+  .brand {
+    margin: 0 auto 0 0;
+    font-size: 19px;
+  }
+
+  .brand > span:last-child {
+    font-size: 19px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .side-label,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .nav {
+    margin-left: auto;
+    display: flex;
+  }
+
+  .nav-item {
+    height: 38px;
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .right-column {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .note-card {
+    grid-column: span 2;
+  }
+
+  .session-card,
+  .transcript-wrap {
+    min-width: 0;
+  }
+
+  .transcript {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 430px) {
+  .right-column {
+    grid-template-columns: 1fr;
+  }
+
+  .note-card {
+    grid-column: auto;
+  }
+
+  .top-actions {
+    gap: 10px;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+  }
+
+  .streak {
+    padding: 6px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}

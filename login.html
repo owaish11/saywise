@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="robots" content="noindex" />
+  <title>Saywise — Sign in</title>
+  <style>
+    :root { --ink: #24332a; --muted: #7f887f; --gold: #a98a4d; --line: #e8e4d9; --paper: #fffefa; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(ellipse at 80% 5%, #efeee4 0, transparent 34%), #f5f3ed;
+      color: var(--ink); font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 356px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 17px; padding: 30px 26px 26px; box-shadow: 0 18px 45px #25382d0c, 0 2px 8px #25382d06;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font: 800 21px/1 Manrope, sans-serif; letter-spacing: -1px; color: #263c2e; margin-bottom: 26px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px;
+      background: linear-gradient(145deg, #d5bd86, #a98a4d); color: #25362b; font: 700 22px Georgia, serif;
+    }
+    h1 { font: 600 27px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.4px; margin: 0 0 8px; }
+    p.lead { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    label { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; color: #9a8052; margin-bottom: 8px; }
+    input[type="password"] {
+      width: 100%; height: 46px; padding: 0 14px; border: 1px solid #e4e0d4; border-radius: 11px;
+      background: #fbfaf5; color: var(--ink); font: 500 15px "DM Sans", sans-serif; outline: none;
+    }
+    input[type="password"]:focus { border-color: #b8a26d; background: #fffefa; box-shadow: 0 0 0 3px #d6c18c2e; }
+    button {
+      width: 100%; height: 46px; margin-top: 16px; border: 0; border-radius: 24px; cursor: pointer;
+      background: linear-gradient(135deg, #3c674a, #2d5139); color: #fff; font: 600 12px "DM Sans", sans-serif;
+      letter-spacing: 0.1px; box-shadow: 0 5px 15px #33543d26;
+    }
+    button:hover { background: linear-gradient(135deg, #315b40, #254932); }
+    .error { margin: 14px 0 0; color: #a8503f; font-size: 12px; line-height: 1.5; }
+    .error:empty { display: none; }
+    .foot { margin: 20px 0 0; color: #a0a198; font: 11px/1.5 Georgia, serif; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="brand-mark">s</span><span>saywise</span></div>
+    <h1>This one is yours.</h1>
+    <p class="lead">Saywise is private. Enter the password to open your practice space.</p>
+    <form method="post" action="/login">
+      <label for="password">PASSWORD</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" required autofocus />
+      <button type="submit">Unlock Saywise</button>
+    </form>
+    <p class="error" id="error" role="status"></p>
+    <p class="foot">Made for the moments that matter.</p>
+  </main>
+  <script>
+    const codes = new URLSearchParams(location.search).get("e");
+    const messages = {
+      "1": "That password did not match. Try again.",
+      "2": "Too many attempts. Wait ten minutes, then try again."
+    };
+    if (codes && messages[codes]) document.getElementById("error").textContent = messages[codes];
+  </script>
+</body>
+</html>
