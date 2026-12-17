@@ -31,7 +31,7 @@ The local server requests a short-lived signed conversation URL from ElevenLabs.
 
 A correct password sets an HttpOnly, SameSite=Lax cookie that lasts 30 days. It is marked Secure whenever the request arrives over HTTPS, so it works the same behind a hosting provider's proxy. Ten wrong passwords from one address in ten minutes pause further attempts for that address. `/logout` clears the cookie and returns to the login page.
 
-Without a session, page loads redirect to `/login`, and asset or API requests get a 401 instead of the app. The manifest and icons are behind the same gate, so the app has to be signed in before it can be installed.
+Without a session, page loads redirect to `/login`, and asset or API requests get a 401 instead of the app. The manifest and the icon files are the only public assets, so a browser can still read them for installation; every page, stylesheet, script and API call needs the session.
 
 ## Deploy
 
